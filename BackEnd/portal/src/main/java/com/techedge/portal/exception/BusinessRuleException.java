@@ -1,0 +1,6 @@
+package com.techedge.portal.exception;
+
+public class BusinessRuleException extends RuntimeException{
+
+	public BusinessRuleException(String message) { super(); }
+}
