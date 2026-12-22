@@ -23,7 +23,7 @@ public class Student {
 	private User user;
 	
 	@Column(length=100)
-	private String qulification;
+	private String qualification;
 	
 	@Column(name="graduation_year")
 	private Integer graduationYear;
@@ -50,12 +50,12 @@ public class Student {
 		this.user = user;
 	}
 
-	public String getQulification() {
-		return qulification;
+	public String getQualification() {
+		return qualification;
 	}
 
-	public void setQulification(String qulification) {
-		this.qulification = qulification;
+	public void setQualification(String qualification) {
+		this.qualification = qualification;
 	}
 
 	public Integer getGraduationYear() {

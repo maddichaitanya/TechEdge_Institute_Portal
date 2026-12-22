@@ -59,7 +59,7 @@ public class AuthServiceImpl implements AuthService {
         Student student=new Student();
         
         student.setUser(user);
-        student.setQulification(req.qualification());
+        student.setQualification(req.qualification());
         student.setGraduationYear(req.graduationYear());
         student.setCity(req.city());
         studentRepository.save(student);
@@ -115,7 +115,7 @@ public class AuthServiceImpl implements AuthService {
 		
 		return new ProfileResponse(u.getId(), u.getFullName(), u.getEmail(), u.getPhone(),
 				u.getRole().name(),
-				s == null ? null : s.getQulification(),
+				s == null ? null : s.getQualification(),
 				s== null ? null : s.getGraduationYear(),
 				s== null ? null : s.getCity());
 	}

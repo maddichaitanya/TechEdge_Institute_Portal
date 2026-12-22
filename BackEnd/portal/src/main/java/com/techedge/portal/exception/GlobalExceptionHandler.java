@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -12,6 +13,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.techedge.portal.dto.response.ErrorResponse;
@@ -78,5 +80,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponse> handleAuth(AuthenticationException ex, HttpServletRequest req) {
         return build(HttpStatus.UNAUTHORIZED, ErrorResponse.of(ex.getMessage(), req.getRequestURI()));
+    }
+
+    @ExceptionHandler(PropertyReferenceException.class)   // ?sort=banana,asc
+    public ResponseEntity<ErrorResponse> handleBadSort(PropertyReferenceException ex,
+                                                       HttpServletRequest req) {
+        return build(HttpStatus.BAD_REQUEST,
+                ErrorResponse.of("Invalid sort field: " + ex.getPropertyName(), req.getRequestURI()));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)   // ?category=FOO or /courses/abc
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex,
+                                                            HttpServletRequest req) {
+        return build(HttpStatus.BAD_REQUEST,
+                ErrorResponse.of("Invalid value for parameter '" + ex.getName() + "'", req.getRequestURI()));
     }
 }

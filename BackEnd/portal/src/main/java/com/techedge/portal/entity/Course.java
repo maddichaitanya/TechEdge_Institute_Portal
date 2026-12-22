@@ -1,15 +1,12 @@
 package com.techedge.portal.entity;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name="courses")
@@ -45,41 +42,91 @@ public class Course {
 	 @Column(name = "is_active", nullable = false)
 	 private boolean active;
 
+	@ManyToMany
+	@JoinTable(name="course_offers",
+			joinColumns = @JoinColumn(name="course_id"),
+			inverseJoinColumns = @JoinColumn(name="offer_id"))
+	private Set<Offer> offers=new HashSet<>();
+
+
 	public Long getId() {
-		return id;
-	}
 
-	public String getCode() {
-		return code;
-	}
+        return id;
+    }
 
-	public String getTitle() {
-		return title;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public String getCode() {
+        return code;
+    }
 
-	public CourseCategory getCategory() {
-		return category;
-	}
+    public void setCode(String code) {
+        this.code = code;
+    }
 
-	public Integer getDurationWeeks() {
-		return durationWeeks;
-	}
+    public String getTitle() {
+        return title;
+    }
 
-	public BigDecimal getFee() {
-		return fee;
-	}
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-	public CourseLevel getLevel() {
-		return level;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public boolean isActive() {
-		return active;
-	}
-	 
-	 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public CourseCategory getCategory() {
+        return category;
+    }
+
+    public void setCategory(CourseCategory category) {
+        this.category = category;
+    }
+
+    public Integer getDurationWeeks() {
+        return durationWeeks;
+    }
+
+    public void setDurationWeeks(Integer durationWeeks) {
+        this.durationWeeks = durationWeeks;
+    }
+
+    public BigDecimal getFee() {
+        return fee;
+    }
+
+    public void setFee(BigDecimal fee) {
+        this.fee = fee;
+    }
+
+    public CourseLevel getLevel() {
+        return level;
+    }
+
+    public void setLevel(CourseLevel level) {
+        this.level = level;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public Set<Offer> getOffers() {
+        return offers;
+    }
+
+    public void setOffers(Set<Offer> offers) {
+        this.offers = offers;
+    }
 }
