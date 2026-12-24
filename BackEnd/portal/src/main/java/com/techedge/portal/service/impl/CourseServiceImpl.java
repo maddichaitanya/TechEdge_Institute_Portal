@@ -1,8 +1,10 @@
 package com.techedge.portal.service.impl;
 
 import com.techedge.portal.dto.request.CourseFilter;
+import com.techedge.portal.dto.request.CourseRequest;
 import com.techedge.portal.dto.response.*;
 import com.techedge.portal.entity.*;
+import com.techedge.portal.exception.BusinessRuleException;
 import com.techedge.portal.exception.ResourceNotFoundException;
 import com.techedge.portal.exception.UnprocessableException;
 import com.techedge.portal.repository.*;
@@ -22,13 +24,16 @@ public class CourseServiceImpl implements CourseService {
     private final TopicRepository topicRepository;
     private final BatchRepository batchRepository;
     private final PricingService pricingService;
+    private  final EnrollmentRepository enrollmentRepository;
 
     public CourseServiceImpl(CourseRepository courseRepository, TopicRepository topicRepository,
-                             BatchRepository batchRepository, PricingService pricingService) {
+                             BatchRepository batchRepository, PricingService pricingService,
+                             EnrollmentRepository enrollmentRepository) {
         this.courseRepository = courseRepository;
         this.topicRepository = topicRepository;
         this.batchRepository = batchRepository;
         this.pricingService = pricingService;
+        this.enrollmentRepository=enrollmentRepository;
     }
 
     @Override
@@ -79,5 +84,67 @@ public class CourseServiceImpl implements CourseService {
                 best.map(o -> pricingService.applyDiscount(c.getFee(), o)).orElse(null),
                 best.map(Offer::getTitle).orElse(null),
                 batchRepository.countByCourseIdAndStatus(c.getId(), BatchStatus.UPCOMING));
+    }
+
+
+    @Override
+    @Transactional(readOnly = true)
+    public PageResponse<CourseAdminResponse> getAllCourses(Pageable pageable) {
+        return PageResponse.from(courseRepository.findAll(pageable).map(this::toAdmin));
+    }
+
+    @Override
+    @Transactional
+    public CourseAdminResponse create(CourseRequest r) {
+        String code = r.code().trim().toUpperCase();
+        if (courseRepository.existsByCode(code)) {
+            throw new BusinessRuleException("Course code already exists");
+        }
+        Course c = new Course();
+        c.setActive(true);
+        fill(c, r, code);
+        return toAdmin(courseRepository.save(c));
+    }
+
+    @Override
+    @Transactional
+    public CourseAdminResponse update(Long id, CourseRequest r) {
+        Course c = courseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id " + id));
+        String code = r.code().trim().toUpperCase();
+        if (!code.equals(c.getCode()) && courseRepository.existsByCode(code)) {
+            throw new BusinessRuleException("Course code already exists");
+        }
+        fill(c, r, code);
+        return toAdmin(c);               // saved automatically when the transaction commits
+    }
+
+    @Override
+    @Transactional
+    public void deactivate(Long id) {
+        Course c = courseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id " + id));
+
+        // a course with open enrollments must not disappear
+        if (enrollmentRepository.existsByBatchCourseIdAndStatusIn(id,
+                List.of(EnrollmentStatus.APPLIED, EnrollmentStatus.APPROVED, EnrollmentStatus.ACTIVE))) {
+            throw new BusinessRuleException("Course has open enrollments and cannot be deactivated");
+        }
+        c.setActive(false);              // soft delete: history stays safe
+    }
+
+    private void fill(Course c, CourseRequest r, String code) {
+        c.setCode(code);
+        c.setTitle(r.title().trim());
+        c.setDescription(r.description());
+        c.setCategory(r.category());
+        c.setDurationWeeks(r.durationWeeks());
+        c.setFee(r.fee());
+        c.setLevel(r.level());
+    }
+
+    private CourseAdminResponse toAdmin(Course c) {
+        return new CourseAdminResponse(c.getId(), c.getCode(), c.getTitle(), c.getDescription(),
+                c.getCategory().name(), c.getLevel().name(), c.getDurationWeeks(), c.getFee(), c.isActive());
     }
 }

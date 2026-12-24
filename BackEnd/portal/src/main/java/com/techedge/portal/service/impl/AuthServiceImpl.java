@@ -1,5 +1,8 @@
 package com.techedge.portal.service.impl;
 
+import com.techedge.portal.dto.request.ChangePasswordRequest;
+import com.techedge.portal.dto.request.UpdateProfileRequest;
+import com.techedge.portal.exception.UnprocessableException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -120,4 +123,33 @@ public class AuthServiceImpl implements AuthService {
 				s== null ? null : s.getCity());
 	}
 
+	@Override
+	@Transactional
+	public ProfileResponse updateProfile(Long userId, UpdateProfileRequest r) {
+		User u = userRepository.findById(userId)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found"));
+		u.setFullName(r.fullName().trim());
+		u.setPhone(r.phone());
+		// admins have no students row, so only update it when it exists
+		studentRepository.findByUserId(userId).ifPresent(s -> {
+			s.setQualification(r.qualification());
+			s.setGraduationYear(r.graduationYear());
+			s.setCity(r.city());
+		});
+		return me(userId);
+	}
+
+	@Override
+	@Transactional
+	public void changePassword(Long userId, ChangePasswordRequest r) {
+		User u = userRepository.findById(userId)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found"));
+		if (!passwordEncoder.matches(r.currentPassword(), u.getPasswordHash())) {
+			throw new UnprocessableException("Current password is incorrect");
+		}
+		if (r.currentPassword().equals(r.newPassword())) {
+			throw new UnprocessableException("New password must be different from the current password");
+		}
+		u.setPasswordHash(passwordEncoder.encode(r.newPassword()));
+	}
 }

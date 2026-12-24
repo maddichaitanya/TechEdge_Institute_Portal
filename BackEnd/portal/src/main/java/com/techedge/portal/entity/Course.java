@@ -62,64 +62,64 @@ public class Course {
         return code;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public void setCode(String v) {
+        this.code = v;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setTitle(String v) {
+        this.title = v;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setDescription(String v) {
+        this.description = v;
     }
 
     public CourseCategory getCategory() {
         return category;
     }
 
-    public void setCategory(CourseCategory category) {
-        this.category = category;
+    public void setCategory(CourseCategory v) {
+        this.category = v;
     }
 
     public Integer getDurationWeeks() {
         return durationWeeks;
     }
 
-    public void setDurationWeeks(Integer durationWeeks) {
-        this.durationWeeks = durationWeeks;
+    public void setDurationWeeks(Integer v) {
+        this.durationWeeks = v;
     }
 
     public BigDecimal getFee() {
         return fee;
     }
 
-    public void setFee(BigDecimal fee) {
-        this.fee = fee;
+    public void setFee(BigDecimal v) {
+        this.fee = v;
     }
 
     public CourseLevel getLevel() {
         return level;
     }
 
-    public void setLevel(CourseLevel level) {
-        this.level = level;
+    public void setLevel(CourseLevel v) {
+        this.level = v;
     }
 
     public boolean isActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
-        this.active = active;
+    public void setActive(boolean v) {
+        this.active = v;
     }
 
     public Set<Offer> getOffers() {

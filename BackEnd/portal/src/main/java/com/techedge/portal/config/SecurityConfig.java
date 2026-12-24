@@ -48,6 +48,20 @@ public class SecurityConfig {
                 // everything else on the catalogue (POST, PUT, DELETE) is admin only
                 .requestMatchers("/api/v1/courses/**", "/api/v1/batches/**",
                                  "/api/v1/offers/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.POST, "/api/v1/enrollments").hasRole("STUDENT")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/enrollments/my").hasRole("STUDENT")
+                    .requestMatchers(HttpMethod.DELETE, "/api/v1/enrollments/*").hasRole("STUDENT")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/enrollments").hasRole("ADMIN")
+                    .requestMatchers("/api/v1/enrollments/*/approve", "/api/v1/enrollments/*/reject",
+                            "/api/v1/enrollments/*/status", "/api/v1/enrollments/*/payment").hasRole("ADMIN")
+                    .requestMatchers("/api/v1/courses/all", "/api/v1/offers/all", "/api/v1/feedback/pending").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/courses/**", "/api/v1/batches/**", "/api/v1/offers",
+                            "/api/v1/placements/**", "/api/v1/companies", "/api/v1/feedback").permitAll()
+                    ..requestMatchers(HttpMethod.POST, "/api/v1/placements", "/api/v1/companies").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/v1/placements/*").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/v1/placements/*").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.POST, "/api/v1/feedback").hasRole("STUDENT")
+                    .requestMatchers(HttpMethod.PATCH, "/api/v1/feedback/*/approve").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .addFilterBefore(new JwtAuthFilter(tokenProvider, userRepository),
                              UsernamePasswordAuthenticationFilter.class);
