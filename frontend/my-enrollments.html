@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My enrollments - TechEdge Institute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">TechEdge</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container">
+    <h1>My enrollments</h1>
+
+    <div>
+      <label for="statusFilter">Show</label>
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="APPLIED">Applied</option>
+        <option value="APPROVED">Approved</option>
+        <option value="ACTIVE">Active</option>
+        <option value="COMPLETED">Completed</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="DROPPED">Dropped</option>
+      </select>
+    </div>
+
+    <p id="count" class="muted"></p>
+    <div id="notice" class="alert" role="status" hidden></div>
+    <div id="list" class="list" aria-live="polite"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/my-enrollments.js"></script>
+</body>
+</html>

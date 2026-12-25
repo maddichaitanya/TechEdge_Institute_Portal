@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - TechEdge Institute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="courses.html">TechEdge</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container narrow">
+    <h1>Create your account</h1>
+    <form id="registerForm" novalidate>
+      <div class="alert" role="alert" hidden></div>
+
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100">
+      <span class="field-error" data-error-for="fullName"></span>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <span class="field-error" data-error-for="email"></span>
+
+      <label for="phone">Phone (10 digits)</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel">
+      <span class="field-error" data-error-for="phone"></span>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+      <span class="hint">At least 8 characters with a letter, a digit and a special character.</span>
+      <span class="field-error" data-error-for="password"></span>
+
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+      <span class="field-error" data-error-for="confirmPassword"></span>
+
+      <label for="qualification">Qualification (optional)</label>
+      <input id="qualification" name="qualification" type="text" maxlength="100">
+      <span class="field-error" data-error-for="qualification"></span>
+
+      <label for="graduationYear">Graduation year (optional)</label>
+      <input id="graduationYear" name="graduationYear" type="number" step="1">
+      <span class="field-error" data-error-for="graduationYear"></span>
+
+      <label for="city">City (optional)</label>
+      <input id="city" name="city" type="text" maxlength="80" autocomplete="address-level2">
+      <span class="field-error" data-error-for="city"></span>
+
+      <button id="submitBtn" class="btn" type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="login.html">Log in</a></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

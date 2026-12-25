@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TechEdge Institute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="courses.html">TechEdge</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container narrow">
+    <h1>Login</h1>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <form id="loginForm" novalidate>
+      <div class="alert" role="alert" hidden></div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username">
+      <span class="field-error" data-error-for="email"></span>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+      <span class="field-error" data-error-for="password"></span>
+
+      <button id="submitBtn" class="btn" type="submit">Login</button>
+    </form>
+    <p>New here? <a href="register.html">Create an account</a></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

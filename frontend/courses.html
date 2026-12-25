@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - TechEdge Institute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="courses.html">TechEdge</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container">
+    <h1>Courses</h1>
+
+    <form id="filterForm" class="filters" novalidate>
+      <div>
+        <label for="search">Search</label>
+        <input id="search" name="search" type="search" placeholder="Java, SQL, interview...">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All</option>
+          <option value="TECHNICAL">Technical</option>
+          <option value="APTITUDE">Aptitude</option>
+          <option value="COMMUNICATION">Communication</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Level</label>
+        <select id="level" name="level">
+          <option value="">All</option>
+          <option value="BEGINNER">Beginner</option>
+          <option value="INTERMEDIATE">Intermediate</option>
+          <option value="ADVANCED">Advanced</option>
+        </select>
+      </div>
+      <div>
+        <label for="minFee">Minimum fee</label>
+        <input id="minFee" name="minFee" type="number" min="0" step="500">
+      </div>
+      <div>
+        <label for="maxFee">Maximum fee</label>
+        <input id="maxFee" name="maxFee" type="number" min="0" step="500">
+      </div>
+      <div>
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="title,asc">Title (A to Z)</option>
+          <option value="fee,asc">Fee (low to high)</option>
+          <option value="fee,desc">Fee (high to low)</option>
+          <option value="durationWeeks,asc">Shortest first</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn" type="submit">Apply</button>
+        <button id="resetBtn" class="btn btn-secondary" type="button">Reset</button>
+      </div>
+    </form>
+
+    <span id="filterError" class="field-error"></span>
+    <p id="resultCount" class="muted"></p>
+    <div id="courses" class="grid" aria-live="polite"></div>
+    <div id="pager" class="pager"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>

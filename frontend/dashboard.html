@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TechEdge Institute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">TechEdge</a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container">
+    <h1 id="welcome">Dashboard</h1>
+    <div id="stats" class="grid stat-grid" aria-live="polite"></div>
+
+    <div class="section-head">
+      <h2>My enrollments</h2>
+      <a href="my-enrollments.html">View all</a>
+    </div>
+    <div id="enrollments" class="grid" aria-live="polite"></div>
+
+    <div class="section-head"><h2>My exams</h2></div>
+    <div id="exams" class="grid" aria-live="polite"></div>
+
+    <div class="section-head"><h2>Recent results</h2></div>
+    <div id="results" aria-live="polite"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
