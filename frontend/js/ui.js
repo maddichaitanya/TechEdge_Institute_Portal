@@ -84,3 +84,85 @@ function formatDateTime(iso) {
   return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric',
                                      hour: 'numeric', minute: '2-digit' });
 }
+
+function stars(rating) {
+  const r = Math.max(0, Math.min(5, Number(rating) || 0));
+  return '\u2605'.repeat(r) + '\u2606'.repeat(5 - r);
+}
+
+// A message box that a page can show and hide
+function createNotice() {
+  const node = el('div', { class: 'alert', role: 'status', hidden: true });
+  return {
+    node,
+    show(kind, message) {
+      node.className = kind === 'success' ? 'alert alert-success' : 'alert';
+      node.textContent = message;
+      node.hidden = false;
+    },
+    hide() { node.hidden = true; }
+  };
+}
+
+// A modal form on the native <dialog> element: Esc closes it, focus stays inside, the page
+// behind is inert. onSubmit(values) must return a promise. If it throws, the server's message
+// is shown INSIDE the dialog and the dialog stays open. Resolves true after a success, else false.
+function openFormDialog(config) {
+  return new Promise((resolve) => {
+    let succeeded = false;
+    const errorBox = el('div', { class: 'alert', role: 'alert', hidden: true });
+    const cancelBtn = el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => dialog.close() }, 'Cancel');
+    const submitBtn = el('button', { class: 'btn', type: 'submit' }, config.submitLabel || 'Save');
+
+    const fieldNodes = config.fields.map((f) => {
+      const id = 'dlg-' + f.name;
+      const common = { id, name: f.name, maxlength: f.maxlength, 'aria-describedby': 'err-' + f.name };
+      const control = f.type === 'textarea'
+        ? el('textarea', { ...common, rows: '3' }, f.value ?? '')
+        : el('input', { ...common, type: f.type || 'text', value: f.value, min: f.min, step: f.step });
+      return [
+        el('label', { for: id }, f.label),
+        control,
+        f.hint ? el('span', { class: 'hint' }, f.hint) : null,
+        el('span', { class: 'field-error', id: 'err-' + f.name, 'data-error-for': f.name })
+      ];
+    });
+
+    const form = el('form', { novalidate: true },
+      el('h2', { id: 'dlg-title' }, config.title),
+      config.intro ? el('p', { class: 'muted' }, config.intro) : null,
+      errorBox,
+      ...fieldNodes,
+      el('div', { class: 'dialog-actions' }, cancelBtn, submitBtn));
+    const dialog = el('dialog', { class: 'dialog', 'aria-labelledby': 'dlg-title' }, form);
+
+    dialog.addEventListener('close', () => { dialog.remove(); resolve(succeeded); });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearFormErrors(form);
+      const values = {};
+      let valid = true;
+      config.fields.forEach((f) => {
+        values[f.name] = form.elements[f.name].value.trim();
+        if (f.required && !values[f.name]) { setFieldError(form, f.name, 'This field is required'); valid = false; }
+      });
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      cancelBtn.disabled = true;
+      try {
+        await config.onSubmit(values);
+        succeeded = true;
+        dialog.close();
+      } catch (err) {
+        showFieldErrors(form, err);      // 409 and 422 messages from the server appear here
+        submitBtn.disabled = false;
+        cancelBtn.disabled = false;
+      }
+    });
+
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}

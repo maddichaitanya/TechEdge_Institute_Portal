@@ -145,3 +145,72 @@ code.coupon { padding: 0.1rem 0.4rem; background: #eef1fa; border-radius: 4px; }
 .timeline li.bad { color: var(--danger); }
 .timeline li.bad::before { background: var(--danger); box-shadow: 0 0 0 4px #f5c2be; }
 .timeline li.bad::after { background: var(--danger); }
+
+input[type="radio"], input[type="checkbox"] { width: auto; padding: 0; }
+.alert-warn { background: #fff4d6; color: #7a5a00; border-color: #f0d98c; }
+
+/* ---------- exam ---------- */
+.exam-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; margin: 0 -1rem 1rem;
+            background: var(--card); border-bottom: 1px solid var(--border); }
+.timer-box { font-size: 1.1rem; padding: 0.25rem 0.75rem; border: 2px solid var(--border); border-radius: 8px; }
+.timer { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.timer-box.timer-low { border-color: var(--danger); color: var(--danger); }
+.save-bad { color: var(--danger); font-size: 0.9rem; }
+.exam-notice { margin-bottom: 1rem; }
+
+.exam-layout { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+.question-panel { padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.exam-side { padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; align-self: start; }
+.side-title { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.q-fieldset { border: 0; margin: 0; padding: 0; }
+.q-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; padding: 0; }
+.option { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0.5rem 0; padding: 0.7rem;
+          border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-weight: 400; }
+.option:hover { background: #f1f4fd; }
+.option:has(input:checked) { border-color: var(--primary); background: #eef2ff; }
+.option input { margin-top: 0.3rem; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.q-nav { display: grid; gap: 0.4rem; margin: 0.5rem 0; grid-template-columns: repeat(auto-fill, 2.5rem); }
+.q-btn { width: 2.5rem; height: 2.5rem; border: 2px solid var(--border); border-radius: 6px;
+         background: #fff; font: inherit; cursor: pointer; }
+.q-btn.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
+.q-btn.current { outline: 3px solid #9db6ff; outline-offset: 1px; border-color: var(--text); }
+.rules { padding-left: 1.25rem; }
+.rules li { margin: 0.35rem 0; }
+
+@media (min-width: 768px) { .exam-layout { grid-template-columns: 1fr 280px; } }
+
+/* ---------- result ---------- */
+.result-summary { gap: 0.75rem; }
+.result-score { display: flex; align-items: baseline; gap: 0.75rem; }
+.result-score strong { font-size: 2.2rem; }
+.review-options { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.review-option { margin: 0.35rem 0; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; }
+.review-option.is-correct { border-color: var(--ok); background: #e6f4ea; }
+.review-option.is-wrong { border-color: var(--danger); background: #fdecea; }
+
+textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 6px;
+           font: inherit; background: #fff; resize: vertical; }
+textarea:focus { outline: 3px solid #9db6ff; outline-offset: 1px; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #8e1d17; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--border); }
+.tab { margin-bottom: -2px; padding: 0.6rem 1rem; border: 0; border-bottom: 3px solid transparent;
+       background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--primary-dark); border-bottom-color: var(--primary); font-weight: 700; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: end; margin-bottom: 0.75rem; }
+.toolbar > div { min-width: 170px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.num { text-align: right; white-space: nowrap; }
+.cell-sub { display: block; color: var(--muted); font-size: 0.85rem; }
+.data-table.wide { min-width: 960px; }
+.review-text { margin: 0.25rem 0; }
+
+.dialog { width: min(92vw, 440px); padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.dialog h2 { margin-top: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }

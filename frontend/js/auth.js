@@ -35,6 +35,7 @@ const NAV_LINKS = [
 
 function renderNav() {
   const nav = document.getElementById('nav');
+
   if (!nav) return;
   nav.replaceChildren();
 
@@ -42,7 +43,10 @@ function renderNav() {
   const user = getUser();
   if (isLoggedIn() && user && user.role === 'STUDENT') {
     links.push({ href: 'dashboard.html', label: 'Dashboard' },
-               { href: 'my-enrollments.html', label: 'My enrollments' });
+      { href: 'my-enrollments.html', label: 'My enrollments' });
+  }
+   if (isLoggedIn() && user && user.role === 'ADMIN') {
+    links.push({ href: 'admin.html', label: 'Admin' });
   }
   const here = window.location.pathname.split('/').pop() || 'index.html';
   links.forEach(l => nav.append(el('a', { href: l.href, 'aria-current': l.href === here ? 'page' : null }, l.label)));
