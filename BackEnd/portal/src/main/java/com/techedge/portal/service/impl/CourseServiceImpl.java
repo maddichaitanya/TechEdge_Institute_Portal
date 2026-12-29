@@ -147,4 +147,13 @@ public class CourseServiceImpl implements CourseService {
         return new CourseAdminResponse(c.getId(), c.getCode(), c.getTitle(), c.getDescription(),
                 c.getCategory().name(), c.getLevel().name(), c.getDurationWeeks(), c.getFee(), c.isActive());
     }
+
+    @Override
+    @Transactional
+    public CourseAdminResponse activate(Long id) {
+        Course c = courseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id " + id));
+        c.setActive(true);
+        return toAdmin(c);
+    }
 }

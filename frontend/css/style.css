@@ -214,3 +214,9 @@ textarea:focus { outline: 3px solid #9db6ff; outline-offset: 1px; }
 .dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
 .dialog h2 { margin-top: 0; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+
+.dialog { max-height: 90vh; overflow-y: auto; }
+.dialog-wide { width: min(94vw, 560px); }
+.link-list { list-style: none; margin: 0.5rem 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+.link-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+                padding: 0.4rem 0; border-bottom: 1px solid var(--border); }

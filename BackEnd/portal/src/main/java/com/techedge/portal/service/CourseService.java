@@ -16,6 +16,6 @@ public interface CourseService {
     CourseAdminResponse create(CourseRequest request);
     CourseAdminResponse update(Long id, CourseRequest request);
     void deactivate(Long id);
-
+    CourseAdminResponse activate(Long id);
 
 }

@@ -2,6 +2,7 @@ package com.techedge.portal.service.impl;
 
 import com.techedge.portal.dto.request.OfferDetailResponse;
 import com.techedge.portal.dto.request.OfferRequest;
+import com.techedge.portal.dto.response.LinkedCourseResponse;
 import com.techedge.portal.entity.Course;
 import com.techedge.portal.entity.Offer;
 import com.techedge.portal.exception.BusinessRuleException;
@@ -126,5 +127,22 @@ public class OfferServiceImpl implements OfferService {
         boolean live = o.isActive() && !today.isBefore(o.getValidFrom()) && !today.isAfter(o.getValidTo());
         return new OfferDetailResponse(o.getId(), o.getTitle(), o.getDescription(), o.getDiscountPercentage(),
                 o.getCouponCode(), o.getValidFrom(), o.getValidTo(), o.isActive(), live);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<LinkedCourseResponse> linkedCourses(Long offerId) {
+        findOffer(offerId);                          // 404 if the offer does not exist
+        return courseRepository.findByOfferId(offerId).stream()
+                .map(c -> new LinkedCourseResponse(c.getId(), c.getCode(), c.getTitle(), c.isActive()))
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public OfferDetailResponse activate(Long id) {
+        Offer o = findOffer(id);
+        o.setActive(true);
+        return toResponse(o);
     }
 }

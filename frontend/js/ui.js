@@ -116,10 +116,17 @@ function openFormDialog(config) {
 
     const fieldNodes = config.fields.map((f) => {
       const id = 'dlg-' + f.name;
-      const common = { id, name: f.name, maxlength: f.maxlength, 'aria-describedby': 'err-' + f.name };
-      const control = f.type === 'textarea'
-        ? el('textarea', { ...common, rows: '3' }, f.value ?? '')
-        : el('input', { ...common, type: f.type || 'text', value: f.value, min: f.min, step: f.step });
+      const common = { id, name: f.name, 'aria-describedby': 'err-' + f.name, disabled: f.disabled };
+      let control;
+      if (f.type === 'textarea') {
+        control = el('textarea', { ...common, rows: '3', maxlength: f.maxlength }, f.value ?? '');
+      } else if (f.type === 'select') {
+        control = el('select', common, f.options.map(o =>
+          el('option', { value: o.value, selected: String(o.value) === String(f.value ?? '') }, o.label)));
+      } else {
+        control = el('input', { ...common, type: f.type || 'text', value: f.value, min: f.min, max: f.max,
+                                step: f.step, maxlength: f.maxlength });
+      }
       return [
         el('label', { for: id }, f.label),
         control,
@@ -165,4 +172,24 @@ function openFormDialog(config) {
     document.body.append(dialog);
     dialog.showModal();
   });
+}
+
+// A dialog that just shows content with a Close button. Returns the dialog element.
+function openInfoDialog(title, content) {
+  const dialog = el('dialog', { class: 'dialog dialog-wide', 'aria-labelledby': 'info-title' },
+    el('h2', { id: 'info-title' }, title),
+    content,
+    el('div', { class: 'dialog-actions' },
+      el('button', { class: 'btn btn-secondary', type: 'button', onclick: () => dialog.close() }, 'Close')));
+  dialog.addEventListener('close', () => dialog.remove());
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
+}
+
+// Today as "2026-12-26" using the browser's local date
+function todayIso() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }

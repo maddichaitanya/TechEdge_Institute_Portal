@@ -65,4 +65,9 @@ public class CourseController {
         courseService.deactivate(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/{id}/activate")
+    public ApiResponse<CourseAdminResponse> activate(@PathVariable Long id) {
+        return ApiResponse.ok("Course activated", courseService.activate(id));
+    }
 }

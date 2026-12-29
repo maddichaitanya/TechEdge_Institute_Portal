@@ -3,6 +3,7 @@ package com.techedge.portal.controller;
 import com.techedge.portal.dto.request.OfferDetailResponse;
 import com.techedge.portal.dto.request.OfferRequest;
 import com.techedge.portal.dto.response.ApiResponse;
+import com.techedge.portal.dto.response.LinkedCourseResponse;
 import com.techedge.portal.service.OfferService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -59,5 +60,15 @@ public class OfferController {
     public ResponseEntity<Void> unlink(@PathVariable Long courseId, @PathVariable Long offerId) {
         offerService.unlinkFromCourse(courseId, offerId);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/offers/{id}/courses")
+    public ApiResponse<List<LinkedCourseResponse>> linkedCourses(@PathVariable Long id) {
+        return ApiResponse.ok("Linked courses fetched successfully", offerService.linkedCourses(id));
+    }
+
+    @PatchMapping("/offers/{id}/activate")
+    public ApiResponse<OfferDetailResponse> activate(@PathVariable Long id) {
+        return ApiResponse.ok("Offer activated", offerService.activate(id));
     }
 }
