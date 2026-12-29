@@ -15,4 +15,10 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
 
     @Query("select coalesce(sum(q.marks), 0L) from Question q where q.exam.id = :examId")
     Long sumMarksByExamId(@Param("examId") Long examId);
+
+    @Query("""
+       select q.exam.id as examId, count(q) as questionCount, sum(q.marks) as marksUsed
+       from Question q group by q.exam.id
+       """)
+    List<ExamQuestionStats> statsByExam();
 }

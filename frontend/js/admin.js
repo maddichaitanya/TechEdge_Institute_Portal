@@ -55,10 +55,4 @@ function bootAdmin() {
   window.addEventListener('hashchange', () => selectTab(fromHash(), false));
   selectTab(fromHash(), false);
 }
-
-// All courses an admin may attach things to. The server filters nothing, so we keep only active ones.
-async function loadActiveCourses() {
-  const data = await apiFetch('/courses/all?size=100&sort=title,asc');
-  return data.content.filter(c => c.active);
-}
 document.addEventListener('DOMContentLoaded', bootAdmin);

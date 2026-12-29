@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 public interface AttemptRepository extends JpaRepository<Attempt, Long> {
 
@@ -21,4 +22,9 @@ public interface AttemptRepository extends JpaRepository<Attempt, Long> {
 
     @EntityGraph(attributePaths = {"exam", "student", "student.user"})
     Page<Attempt> findByExamId(Long examId, Pageable pageable);
+
+    boolean existsByExamId(Long examId);
+
+    @Query("select a.exam.id as examId, count(a) as attemptCount from Attempt a group by a.exam.id")
+    List<ExamAttemptCount> countByExam();
 }

@@ -25,4 +25,7 @@ public interface ExamRepository extends JpaRepository<Exam, Long> {
            """)
     List<Exam> findAvailableForStudent(@Param("studentId") Long studentId,
                                        @Param("statuses") Collection<EnrollmentStatus> statuses);
+
+    @EntityGraph(attributePaths = "course")
+    List<Exam> findAllByOrderByIdDesc();
 }
